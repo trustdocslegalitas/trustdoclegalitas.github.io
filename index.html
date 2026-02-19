@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trustdoc Legalitas - Layanan Legal Terpercaya</title>
+    <meta name="description" content="Trustdoc Legalitas menyediakan jasa pengurusan legalitas terpercaya seperti pendirian PT, CV, Firma, Yayasan, Koperasi, dan organisasi lainnya.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --secondary: #059669;
+            --secondary-light: #10b981;
+            --accent: #f59e0b;
+            --accent-light: #fbbf24;
+            --gray-light: #f8fafc;
+            --gray: #e2e8f0;
+            --gray-dark: #475569;
+            --white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--gray-light);
+            color: var(--gray-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            height: 60px;
+            width: auto;
+            margin-right: 15px;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo-subtext {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            display: block;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent-light);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('1.png') no-repeat center center;
+            background-size: contain;
+            opacity: 0.1;
+            z-index: 1;
+        }
+        
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--primary);
+            padding: 12px 30px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cta-button:hover {
+            background-color: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent);
+            margin: 15px auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .card-body {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-description {
+            margin-bottom: 15px;
+            color: var(--gray-dark);
+            font-size: 0.95rem;
+        }
+        
+        .documents-list {
+            margin: 15px 0;
+            flex-grow: 1;
+        }
+        
+        .documents-list li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .documents-list li i {
+            color: var(--secondary);
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+        
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .whatsapp-button {
+            display: block;
+            background-color: var(--secondary);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            margin-top: auto;
+        }
+        
+        .whatsapp-button:hover {
+            background-color: var(--secondary-light);
+        }
+        
+        /* About Section */
+        .about {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 80px 0;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .about-image {
+            flex: 1;
+            background-color: var(--gray);
+            height: 300px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+            overflow: hidden;
+        }
+        
+        .about-logo {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--gray-dark);
+            color: var(--white);
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--accent-light);
+        }
+        
+        .contact-info li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .contact-info li i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .footer-logo {
+            max-width: 200px;
+            margin-bottom: 20px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* Logo Watermark */
+        .logo-watermark {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 100px;
+            opacity: 0.3;
+            z-index: 100;
+            pointer-events: none;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 10px;
+                justify-content: center;
+            }
+            
+            .logo-img {
+                height: 50px;
+                margin-right: 10px;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo-watermark {
+                width: 70px;
+                bottom: 10px;
+                right: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo-img {
+                margin-right: 0;
+                margin-bottom: 5px;
+                height: 45px;
+            }
+            
+            .logo-text {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Logo Watermark -->
+    <img src="1.png" alt="Trustdoc Legalitas" class="logo-watermark">
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="1.png" alt="Trustdoc Legalitas" class="logo-img">
+                    <div>
+                        <div class="logo-text">Trustdoc Legalitas</div>
+                        <div class="logo-subtext">Solusi Terpercaya Legalitas Anda</div>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#services">Layanan</a></li>
+                        <li><a href="#about">Tentang Kami</a></li>
+                        <li><a href="#contact">Kontak</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Layanan Legalitas Terpercaya & Profesional</h1>
+            <p>Kami menyediakan jasa pengurusan legalitas dengan integritas tinggi, akurat, dan sesuai dengan peraturan perundang-undangan yang berlaku. Lebih dari 3 tahun pengalaman melayani ribuan klien.</p>
+            <a href="#services" class="cta-button">Lihat Layanan Kami</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Layanan Legalitas Kami</h2>
+            <div class="services-grid">
+                <!-- Service Card 1 -->
+                <div class="service-card">
+                    <div class="card-header">
+                        <i class="fas fa-building card-icon"></i>
+                        <h3 class="card-title">Pendirian PT</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="service-description">Layanan pendirian Perseroan Terbatas (PT) dengan proses yang cepat dan sesuai regulasi. Kami membantu dari penyusunan akta hingga pengurusan perizinan lengkap.</p>
+                        <div class="documents-list">
+                            <h4>Dokumen yang Diterima:</h4>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Akta Pendirian</li>
+                                <li><i class="fas fa-check"></i> SK Kemenkumham</li>
+                            </ul>
+                        </div>
+                        <div class="price">Rp 2.500.000</div>
+                        <a href="https://wa.me/6289503465353?text=Halo,%20saya%20tertarik%20dengan%20layanan%20Pendirian%20PT" class="whatsapp-button" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="service-card">
+                    <div class="card-header">
+                        <i class="fas fa-handshake card-icon"></i>
+                        <h3 class="card-title">Pendirian CV</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="service-description">Pendirian Commanditaire Vennootschap (CV) untuk usaha kecil dan menengah dengan struktur kepemilikan yang fleksibel. Cocok untuk bisnis keluarga atau kemitraan terbatas.</p>
+                        <div class="documents-list">
+                            <h4>Dokumen yang Diterima:</h4>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Akta Pendirian</li>
+                                <li><i class="fas fa-check"></i> SKT Kemenkumham</li>
+                            </ul>
+                        </div>
+                        <div class="price">Rp 2.000.000</div>
+                        <a href="https://wa.me/6289503465353?text=Halo,%20saya%20tertarik%20dengan%20layanan%20Pendirian%20CV" class="whatsapp-button" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="service-card">
+                    <div class="card-header">
+                        <i class="fas fa-users card-icon"></i>
+                        <h3 class="card-title">Pendirian Firma</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="service-description">Layanan pendirian Firma untuk usaha yang dijalankan oleh beberapa orang dengan tanggung jawab renteng. Ideal untuk profesi seperti konsultan, pengacara, atau akuntan.</p>
+                        <div class="documents-list">
+                            <h4>Dokumen yang Diterima:</h4>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Akta Pendirian</li>
+                                <li><i class="fas fa-check"></i> SKT Kemenkumham</li>
+                            </ul>
+                        </div>
+                        <div class="price">Rp 2.500.000</div>
+                        <a href="https://wa.me/6289503465353?text=Halo,%20saya%20tertarik%20dengan%20layanan%20Pendirian%20Firma" class="whatsapp-button" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="service-card">
+                    <div class="card-header">
+                        <i class="fas fa-user-friends card-icon"></i>
+                        <h3 class="card-title">Pendirian Perkumpulan</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="service-description">Layanan pendirian Perkumpulan (PP) untuk organisasi sosial, komunitas, atau asosiasi profesi. Kami membantu memastikan struktur organisasi sesuai dengan tujuan perkumpulan.</p>
+                        <div class="documents-list">
+                            <h4>Dokumen yang Diterima:</h4>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Akta Pendirian</li>
+                                <li><i class="fas fa-check"></i> SKT Kemenkumham</li>
+                            </ul>
+                        </div>
+                        <div class="price">Rp 2.500.000</div>
+                        <a href="https://wa.me/6289503465353?text=Halo,%20saya%20tertarik%20dengan%20layanan%20Pendirian%20Perkumpulan" class="whatsapp-button" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="service-card">
+                    <div class="card-header">
+                        <i class="fas fa-hands-helping card-icon"></i>
+                        <h3 class="card-title">Pendirian Yayasan</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="service-description">Pendirian Yayasan untuk kegiatan sosial, pendidikan, atau keagamaan. Kami memastikan yayasan Anda memenuhi semua persyaratan hukum dan dapat beroperasi secara legal.</p>
+                        <div class="documents-list">
+                            <h4>Dokumen yang Diterima:</h4>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Akta Pendirian</li>
+                                <li><i class="fas fa-check"></i> SK Kemenkumham</li>
+                            </ul>
+                        </div>
+                        <div class="price">Rp 3.000.000</div>
+                        <a href="https://wa.me/6289503465353?text=Halo,%20saya%20tertarik%20dengan%20layanan%20Pendirian%20Yayasan" class="whatsapp-button" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="service-card">
+                    <div class="card-header">
+                        <i class="fas fa-sitemap card-icon"></i>
+                        <h3 class="card-title">Pendirian Organisasi</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="service-description">Layanan pendirian berbagai bentuk organisasi kemasyarakatan atau profesi dengan struktur yang sesuai kebutuhan. Kami bantu dari perencanaan hingga legalitas.</p>
+                        <div class="documents-list">
+                            <h4>Dokumen Diterima:</h4>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Akta Pendirian</li>
+                                <li><i class="fas fa-check"></i> SK Kemenkumham</li>
+                            </ul>
+                        </div>
+                        <div class="price">Rp 5.000.000</div>
+                        <a href="https://wa.me/6289503465353?text=Halo,%20saya%20tertarik%20dengan%20layanan%20Pendirian%20Organisasi" class="whatsapp-button" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service Card 7 -->
+                <div class="service-card">
+                    <div class="card-header">
+                        <i class="fas fa-people-carry card-icon"></i>
+                        <h3 class="card-title">Pendirian Koperasi</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="service-description">Pendirian Koperasi dengan prinsip kekeluargaan dan kegotongroyongan. Kami bantu memenuhi semua persyaratan dari Kementerian Koperasi dan UKM.</p>
+                        <div class="documents-list">
+                            <h4>Dokumen Diterima:</h4>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Akta Pendirian</li>
+                                <li><i class="fas fa-check"></i> SK Kemenkumham</li>
+                            </ul>
+                        </div>
+                        <div class="price">Rp 6.000.000</div>
+                        <a href="https://wa.me/6289503465353?text=Halo,%20saya%20tertarik%20dengan%20layanan%20Pendirian%20Koperasi" class="whatsapp-button" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service Card 8 -->
+                <div class="service-card">
+                    <div class="card-header">
+                        <i class="fas fa-globe-americas card-icon"></i>
+                        <h3 class="card-title">Pendirian PT PMA</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="service-description">Pendirian Perseroan Terbatas Penanaman Modal Asing (PT PMA) untuk investor luar negeri. Kami bantu proses dari BKPM hingga perizinan operasional.</p>
+                        <div class="documents-list">
+                            <h4>Dokumen Diterima:</h4>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Akta Pendirian</li>
+                                <li><i class="fas fa-check"></i> SK Kemenkumham</li>
+                            </ul>
+                        </div>
+                        <div class="price">Rp 8.000.000</div>
+                        <a href="https://wa.me/6289503465353?text=Halo,%20saya%20tertarik%20dengan%20layanan%20Pendirian%20PT%20PMA" class="whatsapp-button" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Tentang Trustdoc Legalitas</h2>
+                    <p>Trustdoc Legalitas telah berpengalaman lebih dari 3 tahun dalam memberikan layanan legalitas yang terpercaya dan profesional. Kami mengutamakan integritas, kerahasiaan, dan kepuasan klien dalam setiap layanan yang diberikan.</p>
+                    <p>Dengan tim konsultan yang berpengalaman dan berkompeten, kami siap membantu Anda dalam menyelesaikan berbagai kebutuhan legalitas dengan proses yang cepat, akurat, dan sesuai dengan peraturan perundang-undangan yang berlaku.</p>
+                    <p>Kami telah melayani ribuan klien dari berbagai kalangan, mulai dari perorangan hingga perusahaan besar, dengan komitmen untuk memberikan solusi legalitas terbaik.</p>
+                </div>
+                <div class="about-image">
+                    <img src="1.png" alt="Trustdoc Legalitas Logo" class="about-logo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <img src="1.png" alt="Trustdoc Legalitas" class="footer-logo">
+                    <p>Layanan legalitas terpercaya dengan pengalaman lebih dari 3 tahun. Komitmen kami adalah memberikan pelayanan legalitas terbaik dengan integritas tinggi.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Layanan Kami</h3>
+                    <ul>
+                        <li><a href="#services">Pendirian PT</a></li>
+                        <li><a href="#services">Pendirian CV</a></li>
+                        <li><a href="#services">Pendirian Firma</a></li>
+                        <li><a href="#services">Pendirian Yayasan</a></li>
+                        <li><a href="#services">Pendirian Koperasi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Kontak Kami</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-envelope"></i> trustdoc.legalitas@gmail.com</li>
+                        <li><i class="fab fa-whatsapp"></i> +62 895-0346-5353</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Jam Operasional</h3>
+                    <ul>
+                        <li>Senin - Jumat: 08:00 - 16:00</li>
+                        <li>Sabtu, Minggu & Hari Libur: Tutup</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Trustdoc Legalitas. Semua Hak Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Highlight active nav link on scroll
+        window.addEventListener('scroll', function() {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Simple hover effect for service cards (already handled by CSS, but keep for consistency)
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // Logo animation on hover
+        document.querySelectorAll('.logo-img, .footer-logo').forEach(logo => {
+            logo.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+                this.style.transition = 'transform 0.3s';
+            });
+            
+            logo.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
